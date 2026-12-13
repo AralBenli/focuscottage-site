@@ -1,0 +1,254 @@
+/* Focus Cottage: cream cards, honey yellow and garden green, like the app. Dark follows the device setting. */
+@font-face {
+  font-family: 'Nunito';
+  src: url('fonts/nunito.ttf') format('truetype');
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
+:root {
+  --bg: #FFF8E8;
+  --bg-top: #F3E2BC;
+  --panel: #FFFDF6;
+  --honey: #FFC83D;
+  --honey-edge: #E79F1F;
+  --on-honey: #3A2410;
+  --accent: #1D6B50;
+  --frame: #C9790F;
+  --text: #2C2436;
+  --muted: #5D5064;
+  --line: color-mix(in srgb, var(--text) 12%, transparent);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101C3A;
+    --bg-top: #1C2C55;
+    --panel: #182650;
+    --accent: #FFD970;
+    --frame: #FFC83D;
+    --text: #FFF8E8;
+    --muted: #D6CDE0;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--bg-top) 0, var(--bg) 340px) no-repeat, var(--bg);
+  color: var(--text);
+  font: 500 16px/1.6 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px 16px 48px;
+}
+
+/* Only the chosen language shows. */
+html[lang="en"] [lang="tr"],
+html[lang="tr"] [lang="en"] { display: none !important; }
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 900;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--text);
+  text-decoration: none;
+}
+.brand img { width: 36px; height: 36px; border-radius: 9px; }
+.langs { display: flex; gap: 4px; }
+.langs button {
+  font: 800 13px/1 'Nunito', system-ui, sans-serif;
+  letter-spacing: .5px;
+  min-width: 44px;
+  min-height: 36px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+html[lang="en"] .langs [data-set-lang="en"],
+html[lang="tr"] .langs [data-set-lang="tr"] {
+  background: var(--honey);
+  border-color: var(--honey-edge);
+  color: var(--on-honey);
+}
+
+.hero { margin: 0 0 24px; }
+.hero h1 {
+  font-weight: 900;
+  font-size: clamp(32px, 8vw, 44px);
+  line-height: 1.1;
+  margin: 0 0 8px;
+  color: var(--text);
+}
+.hero .date { color: var(--muted); font-size: 15px; margin: 0; }
+
+.lead { font-size: 17px; margin: 0 0 20px; }
+
+.callout {
+  border-left: 4px solid var(--honey);
+  background: color-mix(in srgb, var(--honey) 16%, var(--panel));
+  border-radius: 4px 16px 16px 4px;
+  padding: 14px 16px;
+  margin: 0 0 24px;
+}
+.callout strong { font-weight: 900; }
+
+.glance {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 0 0 32px;
+  padding: 0;
+  list-style: none;
+}
+.glance li {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 14px;
+}
+.glance svg { width: 22px; height: 22px; stroke: var(--accent); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.glance b { display: block; font-size: 13px; color: var(--muted); font-weight: 700; margin: 8px 0 2px; }
+.glance span { font-size: 15px; font-weight: 800; }
+
+section.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 18px 18px 6px;
+  margin: 0 0 12px;
+}
+section.card h2 {
+  font-size: 19px;
+  font-weight: 900;
+  line-height: 1.3;
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+section.card h2::before {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50% 0;
+  background: var(--accent);
+}
+section.card p, section.card ul { margin: 0 0 12px; }
+section.card ul { padding-left: 20px; }
+section.card li { margin: 4px 0; }
+section.card li::marker { color: var(--frame); }
+
+table.events { width: 100%; border-collapse: collapse; font-size: 14px; margin: 0 0 12px; }
+table.events td { border-top: 1px solid var(--line); padding: 6px 8px 6px 0; vertical-align: top; }
+table.events td:first-child { width: 58%; font-weight: 700; }
+
+a { color: var(--accent); font-weight: 700; text-underline-offset: 3px; }
+
+details {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  margin: 0 0 10px;
+  overflow: hidden;
+}
+summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 16px 48px 16px 18px;
+  font-weight: 800;
+  position: relative;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after {
+  content: '';
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--frame);
+  border-bottom: 2px solid var(--frame);
+  transform: translateY(-70%) rotate(45deg);
+  transition: transform .2s;
+}
+details[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+details > div { padding: 0 18px 16px; color: var(--muted); }
+details > div b { color: var(--text); }
+
+h3.group {
+  font-weight: 900;
+  font-size: 22px;
+  margin: 32px 0 12px;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--panel);
+  border: 2px solid color-mix(in srgb, var(--honey) 70%, transparent);
+  border-radius: 20px;
+  padding: 18px;
+  margin: 24px 0;
+}
+.contact p { margin: 0; color: var(--muted); font-size: 14px; }
+.contact p b { display: block; color: var(--text); font-size: 17px; font-weight: 900; }
+.button {
+  display: inline-block;
+  background: var(--honey);
+  color: var(--on-honey);
+  font-weight: 900;
+  text-decoration: none;
+  padding: 12px 20px;
+  border-radius: 999px;
+  box-shadow: 0 3px 0 var(--honey-edge);
+}
+
+kbd {
+  font: 800 14px/1 'Nunito', system-ui, sans-serif;
+  background: color-mix(in srgb, var(--honey) 30%, transparent);
+  color: var(--text);
+  padding: 3px 7px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+footer {
+  margin-top: 36px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+footer nav { display: flex; gap: 16px; flex-wrap: wrap; }
