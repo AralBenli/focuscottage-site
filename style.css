@@ -21,8 +21,9 @@
   color-scheme: light;
 }
 
+/* Dark: the phone's setting, unless the app asks for a theme with ?theme=light|dark (theme.js sets data-theme). */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #101C3A;
     --bg-top: #1C2C55;
     --panel: #182650;
@@ -32,6 +33,16 @@
     --muted: #D6CDE0;
     color-scheme: dark;
   }
+}
+:root[data-theme="dark"] {
+    --bg: #101C3A;
+    --bg-top: #1C2C55;
+    --panel: #182650;
+    --accent: #FFD970;
+    --frame: #FFC83D;
+    --text: #FFF8E8;
+    --muted: #D6CDE0;
+    color-scheme: dark;
 }
 
 * { box-sizing: border-box; }

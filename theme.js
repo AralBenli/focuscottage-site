@@ -1,11 +1,14 @@
 // Picks the language: ?lang=en|tr, else the device language, else English.
-// The language buttons switch it in place and links between the pages keep it.
+// ?theme=light|dark (from the app) overrides the phone's light or dark setting.
+// The language buttons switch it in place and links between the pages keep both.
 (function () {
   var q = new URLSearchParams(location.search);
   var root = document.documentElement;
   var lang = (q.get('lang') || navigator.language || 'en').slice(0, 2).toLowerCase();
   if (lang !== 'tr') lang = 'en';
   root.lang = lang;
+  var theme = q.get('theme');
+  if (theme === 'light' || theme === 'dark') root.setAttribute('data-theme', theme);
 
   function keepLinks() {
     document.querySelectorAll('a[data-keep]').forEach(function (a) {
